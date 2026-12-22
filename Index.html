@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Atelier d'Oumaima | Matériel de Cake Design — oumaima-artiste.ma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="bg-[#fdf8f5] text-stone-800 antialiased">
+
+  <!-- Bandeau promo -->
+  <div class="bg-[#5c3d46] text-white text-xs sm:text-sm py-2 px-4 text-center">
+    ✨ Livraison gratuite dès <strong>600 DH</strong> partout au Maroc • Commande rapide sur <strong>oumaima-artiste.ma</strong>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-rose-100 text-[#b76e79] flex items-center justify-center font-serif font-bold text-lg">O</span>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg sm:text-xl text-[#5c3d46]">L'Atelier d'Oumaima</div>
+          <div class="text-[10px] tracking-widest uppercase text-[#b76e79]">oumaima-artiste.ma</div>
+        </div>
+      </a>
+
+      <!-- Recherche desktop -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input id="searchInput" type="text" placeholder="Rechercher pâte à sucre, moules, colorants..."
+          class="w-full pl-10 pr-4 py-2 rounded-full border border-rose-200 bg-rose-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40" />
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-2.5 text-stone-400 text-sm"></i>
+      </div>
+
+      <!-- Bouton panier -->
+      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-[#5c3d46] hover:bg-[#492e36] text-white px-4 py-2 rounded-full text-sm font-medium transition">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="hidden sm:inline">Panier</span>
+        <span id="cartCount" class="bg-[#b76e79] text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+
+    <!-- Recherche mobile -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input id="searchInputMobile" type="text" placeholder="Rechercher un article..."
+          class="w-full pl-9 pr-4 py-2 rounded-full border border-rose-200 bg-rose-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40" />
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-stone-400 text-sm"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-rose-100/70 via-[#fdf8f5] to-amber-50/60 border-b border-rose-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block bg-white border border-rose-200 text-[#b76e79] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          Boutique Cake Design & Pâtisserie Créative
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#5c3d46] leading-tight mb-4">
+          Tout pour sublimer vos <span class="italic text-[#b76e79]">créations sucrées</span>
+        </h1>
+        <p class="text-stone-600 text-base sm:text-lg mb-7 max-w-lg">
+          Découvrez notre sélection professionnelle de pâtes à sucre, moules, colorants, douilles et décorations. Commandez directement en ligne et recevez chez vous.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#catalogue" class="bg-[#b76e79] hover:bg-[#a15a65] text-white font-medium px-6 py-3 rounded-full shadow-sm transition">
+            Voir le catalogue
+          </a>
+          <a href="#contact" class="bg-white hover:bg-rose-50 text-[#5c3d46] border border-rose-200 font-medium px-6 py-3 rounded-full transition">
+            Nous contacter
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+               alt="Gâteau de cake design" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg px-4 py-3 border border-rose-100 hidden sm:flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose-100 text-[#b76e79] flex items-center justify-center">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div class="text-xs">
+            <div class="font-bold text-[#5c3d46]">Livraison 24h - 48h</div>
+            <div class="text-stone-500">Paiement à la livraison</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl font-bold text-[#5c3d46]">Nos Articles</h2>
+        <p class="text-stone-500 text-sm mt-1">Sélectionnés avec soin pour les passionnés et professionnels du cake design.</p>
+      </div>
+      <div id="productCount" class="text-sm text-stone-500 font-medium"></div>
+    </div>
+
+    <!-- Filtres catégories -->
+    <div id="categoryFilters" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Grille produits -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Aucun résultat -->
+    <div id="noResults" class="hidden text-center py-16 bg-white rounded-2xl border border-rose-100">
+      <i class="fa-regular fa-face-frown text-4xl text-rose-300 mb-3"></i>
+      <p class="text-stone-600 font-medium">Aucun article ne correspond à votre recherche.</p>
+      <button onclick="resetFilters()" class="mt-4 text-sm text-[#b76e79] font-semibold underline">Réinitialiser les filtres</button>
+    </div>
+  </main>
+
+  <!-- Panier latéral -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/40 z-50 hidden transition-opacity" onclick="toggleCart(false)"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-rose-100 flex items-center justify-between">
+      <h3 class="font-serif text-xl font-bold text-[#5c3d46]">Votre Panier</h3>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full hover:bg-rose-50 text-stone-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 border-t border-rose-100 bg-[#fdf8f5] space-y-3">
+      <div class="flex justify-between text-sm text-stone-600">
+        <span>Sous-total</span>
+        <span id="cartSubtotal" class="font-semibold">0 DH</span>
+      </div>
+      <div class="flex justify-between text-sm text-stone-600">
+        <span>Livraison</span>
+        <span id="cartShipping" class="font-semibold">35 DH</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-[#5c3d46] pt-2 border-t border-rose-200">
+        <span>Total</span>
+        <span id="cartTotal">0 DH</span>
+      </div>
+      <button id="checkoutBtn" onclick="openCheckout()" class="w-full bg-[#b76e79] hover:bg-[#a15a65] text-white font-semibold py-3 rounded-full transition disabled:opacity-50">
+        Passer la commande
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modale Commande -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
+      <button onclick="closeCheckout()" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-rose-50 text-stone-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="checkoutFormWrap">
+        <h3 class="font-serif text-2xl font-bold text-[#5c3d46] mb-1">Finaliser ma commande</h3>
+        <p class="text-sm text-stone-500 mb-6">Remplissez vos coordonnées pour être livré rapidement.</p>
+
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Nom complet *</label>
+            <input required type="text" id="custName" placeholder="Ex: Salma Benali"
+              class="w-full px-4 py-2.5 rounded-xl border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Téléphone *</label>
+              <input required type="tel" id="custPhone" placeholder="06 XX XX XX XX"
+                class="w-full px-4 py-2.5 rounded-xl border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Ville *</label>
+              <input required type="text" id="custCity" placeholder="Ex: Fès, Casablanca..."
+                class="w-full px-4 py-2.5 rounded-xl border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Adresse de livraison *</label>
+            <textarea required id="custAddress" rows="2" placeholder="Quartier, rue, numéro d'appartement..."
+              class="w-full px-4 py-2.5 rounded-xl border border-rose-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#b76e79]/40"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-2">Mode de paiement</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex items-center gap-2 border border-rose-200 rounded-xl p-3 cursor-pointer hover:bg-rose-50/50 text-sm">
+                <input type="radio" name="payment" value="Paiement à la livraison" checked class="accent-[#b76e79]" />
+                À la livraison
+              </label>
+              <label class="flex items-center gap-2 border border-rose-200 rounded-xl p-3 cursor-pointer hover:bg-rose-50/50 text-sm">
+                <input type="radio" name="payment" value="Carte bancaire / Virement" class="accent-[#b76e79]" />
+                Carte / Virement
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-[#fdf8f5] rounded-xl p-4 flex justify-between items-center font-bold text-[#5c3d46]">
+            <span>Total à payer</span>
+            <span id="checkoutTotal">0 DH</span>
+          </div>
+
+          <button type="submit" class="w-full bg-[#5c3d46] hover:bg-[#492e36] text-white font-semibold py-3 rounded-full transition">
+            Confirmer ma commande
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation -->
+      <div id="orderSuccess" class="hidden text-center py-6">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-[#5c3d46] mb-2">Merci pour votre commande !</h3>
+        <p class="text-stone-600 text-sm mb-4">Votre commande <strong id="orderRef" class="text-[#b76e79]"></strong> chez <strong>L'Atelier d'Oumaima</strong> a bien été enregistrée.</p>
+        <p class="text-xs text-stone-500 mb-6">Notre équipe vous contactera par téléphone pour confirmer l'heure de livraison.</p>
+        <button onclick="closeCheckout()" class="bg-[#b76e79] hover:bg-[#a15a65] text-white font-medium px-6 py-2.5 rounded-full text-sm">
+          Continuer mes achats
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-[#5c3d46] text-rose-50 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-3 gap-8">
+      <div>
+        <div class="font-serif text-xl font-bold mb-2">L'Atelier d'Oumaima</div>
+        <p class="text-sm text-rose-100/80">Votre boutique spécialisée en matériel et ingrédients de cake design au Maroc.</p>
+        <p class="text-xs text-rose-200 mt-3">oumaima-artiste.ma</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-3">Contact</div>
+        <ul class="space-y-2 text-sm text-rose-100/80">
+          <li><i class="fa-solid fa-envelope mr-2"></i>contact@oumaima-artiste.ma</li>
+          <li><i class="fa-solid fa-phone mr-2"></i>+212 6 00 00 00 00</li>
+          <li><i class="fa-solid fa-location-dot mr-2"></i>Livraison partout au Maroc</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-3">Informations</div>
+        <ul class="space-y-2 text-sm text-rose-100/80">
+          <li>Paiement à la livraison</li>
+          <li>Livraison gratuite dès 600 DH</li>
+          <li>Produits certifiés & de qualité pro</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-rose-200/80">
+      © 2026 L'Atelier d'Oumaima — oumaima-artiste.ma. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Pâte à sucre blanche Pro (1 kg)", category: "Pâtes à sucre", price: 65, img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80", desc: "Souple, lisse et ne fissure pas. Idéale pour la couverture." },
+      { id: 2, name: "Pâte à sucre rose poudré (500 g)", category: "Pâtes à sucre", price: 42, img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80", desc: "Teinte pastel élégante pour wedding cakes et baby showers." },
+      { id: 3, name: "Lot de 3 moules hauts (15/20/25 cm)", category: "Moules", price: 240, img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80", desc: "Aluminium anodisé pour une cuisson homogène et bords droits." },
+      { id: 4, name: "Moule silicone fleurs baroques", category: "Moules", price: 55, img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=600&q=80", desc: "Silicone alimentaire flexible pour des détails fins en relief." },
+      { id: 5, name: "Set 8 colorants gel concentrés", category: "Colorants", price: 145, img: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80", desc: "Couleurs intenses sans modifier la texture de vos crèmes." },
+      { id: 6, name: "Poudre alimentaire or métallisé", category: "Colorants", price: 48, img: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=600&q=80", desc: "Finition dorée brillante pour pinceau ou aérographe." },
+      { id: 7, name: "Coffret 24 douilles inox + poches", category: "Outils", price: 130, img: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=600&q=80", desc: "Tout le nécessaire pour rosettes, feuilles et bordures." },
+      { id: 8, name: "Plateau tournant métal haute stabilité", category: "Outils", price: 185, img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=600&q=80", desc: "Rotation fluide 360° pour un lissage parfait au glaçage." },
+      { id: 9, name: "Spatule coudée + lisseur acrylique", category: "Outils", price: 75, img: "https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=600&q=80", desc: "Le duo indispensable pour des angles nets et impeccables." },
+      { id: 10, name: "Perles en sucre nacrées (100 g)", category: "Décorations", price: 32, img: "https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=80", desc: "Finition chic blanche et dorée pour cupcakes et gâteaux." },
+      { id: 11, name: "Cake topper « Joyeux Anniversaire » or", category: "Décorations", price: 28, img: "https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=600&q=80", desc: "Acrylique miroir doré réutilisable et élégant." },
+      { id: 12, name: "Feuilles d'or comestibles (x10)", category: "Décorations", price: 95, img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80", desc: "Sublime vos pièces montées avec une touche de luxe." }
+    ];
+
+    const CATEGORIES = ["Tous", "Pâtes à sucre", "Moules", "Colorants", "Outils", "Décorations"];
+    let activeCategory = "Tous";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem("oumaima_cart") || "[]");
+
+    function renderCategories() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="setCategory('${cat}')"
+          class="px-4 py-2 rounded-full text-sm font-medium border transition ${
+            activeCategory === cat
+              ? 'bg-[#5c3d46] text-white border-[#5c3d46]'
+              : 'bg-white text-stone-600 border-rose-200 hover:border-[#b76e79] hover:text-[#b76e79]'
+          }">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "Tous" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("productCount").textContent = `${filtered.length} article${filtered.length > 1 ? 's' : ''}`;
+      const grid = document.getElementById("productsGrid");
+      const empty = document.getElementById("noResults");
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-rose-50">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 bg-white/90 text-[#5c3d46] text-[11px] font-semibold px-2.5 py-1 rounded-full">
+              ${p.category}
+            </span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-semibold text-[#5c3d46] text-base leading-snug mb-1">${p.name}</h3>
+            <p class="text-xs text-stone-500 mb-4 flex-1">${p.desc}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-rose-50">
+              <span class="font-bold text-lg text-[#b76e79]">${p.price} DH</span>
+              <button onclick="addToCart(${p.id})"
+                class="bg-[#5c3d46] hover:bg-[#b76e79] text-white text-xs font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Ajouter
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "Tous";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchInputMobile").value = "";
+      renderCategories();
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      renderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("oumaima_cart", JSON.stringify(cart));
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+      const shipping = subtotal === 0 || subtotal >= 600 ? 0 : 35;
+      return { subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<div class="text-center py-12 text-stone-400">
+          <i class="fa-solid fa-bag-shopping text-4xl mb-3 opacity-40"></i>
+          <p class="text-sm">Votre panier est vide.</p>
+        </div>`;
+      } else {
+        wrap.innerHTML = cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          return `
+            <div class="flex gap-3 items-center bg-[#fdf8f5] p-3 rounded-2xl border border-rose-100">
+              <img src="${p.img}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-semibold text-[#5c3d46] truncate">${p.name}</div>
+                <div class="text-xs text-[#b76e79] font-bold">${p.price} DH</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 rounded-full bg-white border border-rose-200 text-xs font-bold">-</button>
+                  <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                  <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 rounded-full bg-white border border-rose-200 text-xs font-bold">+</button>
+                </div>
+              </div>
+              <div class="text-sm font-bold text-[#5c3d46] shrink-0">${p.price * item.qty} DH</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const { subtotal, shipping, total } = getCartTotals();
+      document.getElementById("cartSubtotal").textContent = `${subtotal} DH`;
+      document.getElementById("cartShipping").textContent = shipping === 0 && subtotal > 0 ? "Gratuite" : `${shipping} DH`;
+      document.getElementById("cartTotal").textContent = `${total} DH`;
+      document.getElementById("checkoutTotal").textContent = `${total} DH`;
+      document.getElementById("checkoutBtn").disabled = !cart.length;
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function openCheckout() {
+      toggleCart(false);
+      document.getElementById("checkoutFormWrap").classList.remove("hidden");
+      document.getElementById("orderSuccess").classList.add("hidden");
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const ref = "#OU-" + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById("orderRef").textContent = ref;
+      document.getElementById("checkoutFormWrap").classList.add("hidden");
+      document.getElementById("orderSuccess").classList.remove("hidden");
+      cart = [];
+      saveCart();
+      renderCart();
+      e.target.reset();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase();
+      document.getElementById("searchInputMobile").value = e.target.value;
+      renderProducts();
+    });
+    document.getElementById("searchInputMobile").addEventListener("input", e => {
+      searchQuery = e.target.value.toLowerCase();
+      document.getElementById("searchInput").value = e.target.value;
+      renderProducts();
+    });
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
